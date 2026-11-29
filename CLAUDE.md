@@ -956,3 +956,9 @@ cp .env.example .env.local   # Supabase keys + generated crypto keys
 npm run test
 npm run dev
 ```
+
+## Visitor analytics (2026-11-29, branch `claude/visitor-analytics`)
+- `app/PageviewBeacon.tsx` (mounted in `app/layout.tsx`) → `POST /api/track` → table `page_view` (migration `0024_page_view.sql`, APPLIED). Cookieless; a row holds a **route pattern** (`/box/*`, `/invite/*` — never a box id or an invite token, see `lib/analytics.ts` + `tests/analytics.test.ts`), the external referrer host, a coarse country and a random per-tab id. No IP, no user agent, no account id. `/admin`, `/moderation` and `/api` are not counted.
+- `GET /api/stats/visitors` returns `visitor_stats()` (30 days, Europe/Brussels) to the owner's control room on secretxperience.eu, **server-to-server**, behind `Authorization: Bearer <app_config.stats_api_secret>`. Without that row the endpoint is a 404. The same value lives in SX `app_settings.c24_stats_secret`; rotate both together.
+- ⚠️ Never send a browser request from this site to secretxperience.eu (or the reverse) for analytics — the sites must stay separate to a processor reviewing either one.
+- The live DB has a `display_name` migration (2026-09-18) that is not in `supabase/migrations/` on `main`; `0023` was left free for it.

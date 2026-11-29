@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import PageviewBeacon from './PageviewBeacon';
 
 // icon.png / apple-icon.png in app/ are picked up as favicon + touch icon
 // automatically; manifest.ts adds the installable PWA icons.
@@ -29,7 +30,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Poppins:wght@500;600;700;800&display=swap"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <PageviewBeacon />
+      </body>
     </html>
   );
 }
